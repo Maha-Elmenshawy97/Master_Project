@@ -1,0 +1,162 @@
+{
+  "config": {
+    "model_name": "Jezia/AraBART-finetuned-wiki-ar",
+    "dataset_name": "/kaggle/input/datasets/fadyelkbeer/arabic-text-summarization-30-000/wikiHow.csv",
+    "text_col": "text",
+    "summary_col": "summary",
+    "encoder_name": "intfloat/multilingual-e5-base",
+    "seed": 42,
+    "max_samples": 0,
+    "first_n": 0,
+    "out_dir": "runs/wikihow_B_s42",
+    "train_max_input": 768,
+    "train_max_target": 128,
+    "infer_max_input": 768,
+    "infer_max_gen": 128,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "epochs": 5,
+    "weight_decay": 0.0,
+    "optim": "adafactor",
+    "num_beams": 4,
+    "gen_batch": 16,
+    "ks": [
+      3
+    ],
+    "test_ks": [
+      3
+    ],
+    "augment_mode": "per_part",
+    "src_share": 0.5,
+    "exclude_self": true,
+    "apply_preprocessing": false,
+    "legacy_char_cap": 4000,
+    "retrieve_what": "summary",
+    "length_penalty": 1.0,
+    "min_gen": 0,
+    "no_repeat_ngram": 0,
+    "encoder_max_len": 512,
+    "encoder_prefix": "query: ",
+    "retrieval_dropout": 0.0,
+    "snippet_tokens": 48,
+    "sim_threshold": 0.94,
+    "label_smoothing": 0.1,
+    "warmup_ratio": 0.05,
+    "load_best": true,
+    "save_model": true
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "split_sizes": {
+    "train": 20438,
+    "val": 4379,
+    "test": 4381
+  },
+  "length_stats": {
+    "source_tokens": {
+      "mean": 461.5145317545748,
+      "median": 398.0,
+      "p95": 1024.0,
+      "max": 9835
+    },
+    "summary_tokens": {
+      "mean": 44.9320383599178,
+      "median": 39.0,
+      "p95": 97.0,
+      "max": 128
+    },
+    "frac_train_sources_over_budget": 0.1322047167041785,
+    "source_words": {
+      "mean": 345.36344064977004,
+      "median": 300.0,
+      "p95": 766.1499999999978,
+      "max": 2474
+    },
+    "summary_words": {
+      "mean": 29.630345434974068,
+      "median": 26.0,
+      "p95": 63.0,
+      "max": 436
+    }
+  },
+  "encoder_max_seq_length": 512,
+  "near_duplicates": {
+    "test_top1_sim_mean": 0.9317654532347877,
+    "test_top1_ge_0.95": 0.12462908011869436,
+    "test_top1_ge_0.99": 0.0009130335539831089
+  },
+  "n_gpu": 2,
+  "effective_batch": 32,
+  "runs": {
+    "k=3": {
+      "train_minutes": 170.90369778474172,
+      "val": {
+        "rouge1": 23.062627696184506,
+        "rouge2": 9.26522323380123,
+        "rougeL": 20.189816704129314,
+        "unigram_TP": 24218,
+        "unigram_FP": 55443,
+        "unigram_FN": 103995,
+        "n": 4379,
+        "short_src": {
+          "n": 3800,
+          "rouge1": 23.295736539939668,
+          "rouge2": 9.532089864690482,
+          "rougeL": 20.55729528013792
+        },
+        "long_src": {
+          "n": 579,
+          "rouge1": 21.532725094682455,
+          "rouge2": 7.513766934355244,
+          "rougeL": 17.77804021219005
+        }
+      },
+      "test_augmented": {
+        "rouge1": 23.632365236953618,
+        "rouge2": 9.565569325871296,
+        "rougeL": 20.64104915212426,
+        "unigram_TP": 24901,
+        "unigram_FP": 56442,
+        "unigram_FN": 103701,
+        "n": 4381,
+        "short_src": {
+          "n": 3839,
+          "rouge1": 23.96505533319046,
+          "rouge2": 9.88556604783674,
+          "rougeL": 21.107401674219663
+        },
+        "long_src": {
+          "n": 542,
+          "rouge1": 21.275912691836538,
+          "rouge2": 7.299024278592177,
+          "rougeL": 17.33786219211649
+        }
+      },
+      "test_raw": {
+        "rouge1": 23.322326957856934,
+        "rouge2": 9.200072649578985,
+        "rougeL": 20.3286069107844,
+        "unigram_TP": 24628,
+        "unigram_FP": 57119,
+        "unigram_FN": 103974,
+        "n": 4381,
+        "short_src": {
+          "n": 3839,
+          "rouge1": 23.582631816272176,
+          "rouge2": 9.484894159664204,
+          "rougeL": 20.72941586044214
+        },
+        "long_src": {
+          "n": 542,
+          "rouge1": 21.47858092196,
+          "rouge2": 7.18267453663212,
+          "rougeL": 17.48966676736003
+        }
+      }
+    }
+  },
+  "best_k_by_val_rougeL": "k=3"
+}

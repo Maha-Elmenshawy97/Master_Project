@@ -1,0 +1,162 @@
+{
+  "config": {
+    "model_name": "Jezia/AraBART-finetuned-wiki-ar",
+    "dataset_name": "/kaggle/input/datasets/fadyelkbeer/headlines/summary.csv",
+    "text_col": "text",
+    "summary_col": "summary",
+    "encoder_name": "intfloat/multilingual-e5-base",
+    "seed": 2,
+    "max_samples": 0,
+    "first_n": 30000,
+    "out_dir": "runs/AHS_e5_s2",
+    "train_max_input": 512,
+    "train_max_target": 32,
+    "infer_max_input": 512,
+    "infer_max_gen": 32,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "epochs": 5,
+    "weight_decay": 0.0,
+    "optim": "adafactor",
+    "num_beams": 4,
+    "gen_batch": 16,
+    "ks": [
+      3
+    ],
+    "test_ks": [
+      3
+    ],
+    "augment_mode": "per_part",
+    "src_share": 0.5,
+    "exclude_self": true,
+    "apply_preprocessing": false,
+    "legacy_char_cap": 4000,
+    "retrieve_what": "summary",
+    "length_penalty": 1.0,
+    "min_gen": 0,
+    "no_repeat_ngram": 0,
+    "encoder_max_len": 256,
+    "encoder_prefix": "query: ",
+    "retrieval_dropout": 0.0,
+    "snippet_tokens": 48,
+    "sim_threshold": 0.9,
+    "label_smoothing": 0.1,
+    "warmup_ratio": 0.05,
+    "load_best": true,
+    "save_model": true
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "split_sizes": {
+    "train": 21000,
+    "val": 4500,
+    "test": 4500
+  },
+  "length_stats": {
+    "source_tokens": {
+      "mean": 91.88695238095238,
+      "median": 79.0,
+      "p95": 202.0,
+      "max": 530
+    },
+    "summary_tokens": {
+      "mean": 5.8368095238095234,
+      "median": 6.0,
+      "p95": 9.0,
+      "max": 20
+    },
+    "frac_train_sources_over_budget": 0.00014285714285714287,
+    "source_words": {
+      "mean": 82.24928571428572,
+      "median": 71.0,
+      "p95": 180.0,
+      "max": 461
+    },
+    "summary_words": {
+      "mean": 3.3521428571428573,
+      "median": 3.0,
+      "p95": 6.0,
+      "max": 14
+    }
+  },
+  "encoder_max_seq_length": 256,
+  "near_duplicates": {
+    "test_top1_sim_mean": 0.927917841328515,
+    "test_top1_ge_0.95": 0.15133333333333332,
+    "test_top1_ge_0.99": 0.00044444444444444447
+  },
+  "n_gpu": 2,
+  "effective_batch": 32,
+  "runs": {
+    "k=3": {
+      "train_minutes": 56.27013653914134,
+      "val": {
+        "rouge1": 52.1811252944586,
+        "rouge2": 36.67917785917795,
+        "rougeL": 51.76173406840072,
+        "unigram_TP": 7114,
+        "unigram_FP": 5905,
+        "unigram_FN": 7933,
+        "n": 4500,
+        "short_src": {
+          "n": 4498,
+          "rouge1": 52.18802367535136,
+          "rouge2": 36.6954869644955,
+          "rougeL": 51.76844597031345
+        },
+        "long_src": {
+          "n": 2,
+          "rouge1": 36.66666666666667,
+          "rouge2": 0.0,
+          "rougeL": 36.66666666666667
+        }
+      },
+      "test_augmented": {
+        "rouge1": 52.63369494702835,
+        "rouge2": 37.91575831575846,
+        "rougeL": 52.32459392459394,
+        "unigram_TP": 7197,
+        "unigram_FP": 5870,
+        "unigram_FN": 7896,
+        "n": 4500,
+        "short_src": {
+          "n": 4499,
+          "rouge1": 52.62872355226217,
+          "rouge2": 37.909367804900285,
+          "rougeL": 52.31955382544405
+        },
+        "long_src": {
+          "n": 1,
+          "rouge1": 74.99999999999999,
+          "rouge2": 66.66666666666666,
+          "rougeL": 74.99999999999999
+        }
+      },
+      "test_raw": {
+        "rouge1": 51.682249274442306,
+        "rouge2": 37.04328949191702,
+        "rougeL": 51.35300666519967,
+        "unigram_TP": 7061,
+        "unigram_FP": 6014,
+        "unigram_FN": 8032,
+        "n": 4500,
+        "short_src": {
+          "n": 4499,
+          "rouge1": 51.677066400309045,
+          "rouge2": 37.03670505600354,
+          "rougeL": 51.34775060977963
+        },
+        "long_src": {
+          "n": 1,
+          "rouge1": 74.99999999999999,
+          "rouge2": 66.66666666666666,
+          "rougeL": 74.99999999999999
+        }
+      }
+    }
+  },
+  "best_k_by_val_rougeL": "k=3"
+}

@@ -1,0 +1,200 @@
+{
+  "config": {
+    "model_name": "Jezia/AraBART-finetuned-wiki-ar",
+    "dataset_name": "/kaggle/input/datasets/fadyelkbeer/headlines/summary.csv",
+    "text_col": "text",
+    "summary_col": "summary",
+    "encoder_name": "paraphrase-multilingual-MiniLM-L12-v2",
+    "seed": 42,
+    "max_samples": 0,
+    "first_n": 30000,
+    "out_dir": "runs/AHS",
+    "train_max_input": 512,
+    "train_max_target": 32,
+    "infer_max_input": 512,
+    "infer_max_gen": 32,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "epochs": 3,
+    "weight_decay": 0.0,
+    "optim": "adafactor",
+    "num_beams": 4,
+    "gen_batch": 16,
+    "ks": [
+      0,
+      3
+    ],
+    "test_ks": [
+      0,
+      3
+    ],
+    "augment_mode": "per_part",
+    "src_share": 0.5,
+    "exclude_self": true,
+    "apply_preprocessing": false,
+    "legacy_char_cap": 4000,
+    "retrieve_what": "article",
+    "length_penalty": 1.0,
+    "min_gen": 0,
+    "no_repeat_ngram": 0
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "split_sizes": {
+    "train": 21000,
+    "val": 4500,
+    "test": 4500
+  },
+  "length_stats": {
+    "source_tokens": {
+      "mean": 91.74985714285714,
+      "median": 79.0,
+      "p95": 200.0,
+      "max": 542
+    },
+    "summary_tokens": {
+      "mean": 5.824571428571429,
+      "median": 6.0,
+      "p95": 9.0,
+      "max": 19
+    },
+    "frac_train_sources_over_budget": 0.00014285714285714287,
+    "source_words": {
+      "mean": 82.10071428571429,
+      "median": 71.0,
+      "p95": 177.0,
+      "max": 454
+    },
+    "summary_words": {
+      "mean": 3.341809523809524,
+      "median": 3.0,
+      "p95": 6.0,
+      "max": 14
+    }
+  },
+  "encoder_max_seq_length": 128,
+  "near_duplicates": {
+    "test_top1_sim_mean": 0.807909639371766,
+    "test_top1_ge_0.95": 0.09733333333333333,
+    "test_top1_ge_0.99": 0.050222222222222224
+  },
+  "n_gpu": 2,
+  "effective_batch": 32,
+  "runs": {
+    "k=0": {
+      "train_minutes": 31.473185261090595,
+      "val": {
+        "rouge1": 50.12215764990287,
+        "rouge2": 35.03612251945594,
+        "rougeL": 49.747255761667645,
+        "unigram_TP": 6750,
+        "unigram_FP": 5745,
+        "unigram_FN": 8514,
+        "n": 4500,
+        "short_src": {
+          "n": 4498,
+          "rouge1": 50.118506615806176,
+          "rouge2": 35.040585001678906,
+          "rougeL": 49.74343803042191
+        },
+        "long_src": {
+          "n": 2,
+          "rouge1": 58.33333333333333,
+          "rouge2": 25.0,
+          "rougeL": 58.33333333333333
+        }
+      },
+      "test_augmented": {
+        "rouge1": 51.515134741801475,
+        "rouge2": 36.224063097396574,
+        "rougeL": 51.16793897460571,
+        "unigram_TP": 6905,
+        "unigram_FP": 5591,
+        "unigram_FN": 8188,
+        "n": 4500,
+        "short_src": {
+          "n": 4500,
+          "rouge1": 51.515134741801475,
+          "rouge2": 36.224063097396574,
+          "rougeL": 51.16793897460571
+        },
+        "long_src": {
+          "n": null,
+          "rouge1": null,
+          "rouge2": null,
+          "rougeL": null
+        }
+      }
+    },
+    "k=3": {
+      "train_minutes": 54.91003574927648,
+      "val": {
+        "rouge1": 50.101408776408974,
+        "rouge2": 35.23123148456494,
+        "rougeL": 49.74484583317936,
+        "unigram_TP": 6770,
+        "unigram_FP": 5898,
+        "unigram_FN": 8494,
+        "n": 4500,
+        "short_src": {
+          "n": 4498,
+          "rouge1": 50.099865859648176,
+          "rouge2": 35.23800393075638,
+          "rougeL": 49.74314437353585
+        },
+        "long_src": {
+          "n": 2,
+          "rouge1": 53.571428571428584,
+          "rouge2": 20.0,
+          "rougeL": 53.571428571428584
+        }
+      },
+      "test_augmented": {
+        "rouge1": 51.02088553421903,
+        "rouge2": 35.81208236208249,
+        "rougeL": 50.716492396492534,
+        "unigram_TP": 6860,
+        "unigram_FP": 5740,
+        "unigram_FN": 8233,
+        "n": 4500,
+        "short_src": {
+          "n": 4500,
+          "rouge1": 51.02088553421903,
+          "rouge2": 35.81208236208249,
+          "rougeL": 50.716492396492534
+        },
+        "long_src": {
+          "n": null,
+          "rouge1": null,
+          "rouge2": null,
+          "rougeL": null
+        }
+      },
+      "test_raw": {
+        "rouge1": 49.74871745538421,
+        "rouge2": 34.78868440201786,
+        "rougeL": 49.423815567148985,
+        "unigram_TP": 6718,
+        "unigram_FP": 6048,
+        "unigram_FN": 8375,
+        "n": 4500,
+        "short_src": {
+          "n": 4500,
+          "rouge1": 49.74871745538421,
+          "rouge2": 34.78868440201786,
+          "rougeL": 49.423815567148985
+        },
+        "long_src": {
+          "n": null,
+          "rouge1": null,
+          "rouge2": null,
+          "rougeL": null
+        }
+      }
+    }
+  },
+  "best_k_by_val_rougeL": "k=0"
+}

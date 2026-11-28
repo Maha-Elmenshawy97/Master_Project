@@ -1,0 +1,162 @@
+{
+  "config": {
+    "model_name": "Jezia/AraBART-finetuned-wiki-ar",
+    "dataset_name": "/kaggle/input/datasets/fadyelkbeer/headlines/summary.csv",
+    "text_col": "text",
+    "summary_col": "summary",
+    "encoder_name": "intfloat/multilingual-e5-base",
+    "seed": 42,
+    "max_samples": 0,
+    "first_n": 30000,
+    "out_dir": "runs/AHS_e5_s42",
+    "train_max_input": 512,
+    "train_max_target": 32,
+    "infer_max_input": 512,
+    "infer_max_gen": 32,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "epochs": 5,
+    "weight_decay": 0.0,
+    "optim": "adafactor",
+    "num_beams": 4,
+    "gen_batch": 16,
+    "ks": [
+      3
+    ],
+    "test_ks": [
+      3
+    ],
+    "augment_mode": "per_part",
+    "src_share": 0.5,
+    "exclude_self": true,
+    "apply_preprocessing": false,
+    "legacy_char_cap": 4000,
+    "retrieve_what": "summary",
+    "length_penalty": 1.0,
+    "min_gen": 0,
+    "no_repeat_ngram": 0,
+    "encoder_max_len": 256,
+    "encoder_prefix": "query: ",
+    "retrieval_dropout": 0.0,
+    "snippet_tokens": 48,
+    "sim_threshold": 0.9,
+    "label_smoothing": 0.1,
+    "warmup_ratio": 0.05,
+    "load_best": true,
+    "save_model": true
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "split_sizes": {
+    "train": 21000,
+    "val": 4500,
+    "test": 4500
+  },
+  "length_stats": {
+    "source_tokens": {
+      "mean": 91.74985714285714,
+      "median": 79.0,
+      "p95": 200.0,
+      "max": 542
+    },
+    "summary_tokens": {
+      "mean": 5.824571428571429,
+      "median": 6.0,
+      "p95": 9.0,
+      "max": 19
+    },
+    "frac_train_sources_over_budget": 0.00014285714285714287,
+    "source_words": {
+      "mean": 82.10071428571429,
+      "median": 71.0,
+      "p95": 177.0,
+      "max": 454
+    },
+    "summary_words": {
+      "mean": 3.341809523809524,
+      "median": 3.0,
+      "p95": 6.0,
+      "max": 14
+    }
+  },
+  "encoder_max_seq_length": 256,
+  "near_duplicates": {
+    "test_top1_sim_mean": 0.9276732928090625,
+    "test_top1_ge_0.95": 0.15066666666666667,
+    "test_top1_ge_0.99": 0.0006666666666666666
+  },
+  "n_gpu": 2,
+  "effective_batch": 32,
+  "runs": {
+    "k=3": {
+      "train_minutes": 54.64453622500102,
+      "val": {
+        "rouge1": 51.816827856239584,
+        "rouge2": 36.464836151502936,
+        "rougeL": 51.36134235408747,
+        "unigram_TP": 7093,
+        "unigram_FP": 5874,
+        "unigram_FN": 8171,
+        "n": 4500,
+        "short_src": {
+          "n": 4498,
+          "rouge1": 51.82066734475646,
+          "rouge2": 36.47610948411316,
+          "rougeL": 51.364979314590926
+        },
+        "long_src": {
+          "n": 2,
+          "rouge1": 43.18181818181818,
+          "rouge2": 11.11111111111111,
+          "rougeL": 43.18181818181818
+        }
+      },
+      "test_augmented": {
+        "rouge1": 52.64276846610189,
+        "rouge2": 37.51447219447234,
+        "rougeL": 52.264530531197295,
+        "unigram_TP": 7170,
+        "unigram_FP": 5741,
+        "unigram_FN": 7923,
+        "n": 4500,
+        "short_src": {
+          "n": 4500,
+          "rouge1": 52.64276846610189,
+          "rouge2": 37.51447219447234,
+          "rougeL": 52.264530531197295
+        },
+        "long_src": {
+          "n": null,
+          "rouge1": null,
+          "rouge2": null,
+          "rougeL": null
+        }
+      },
+      "test_raw": {
+        "rouge1": 51.56242362575704,
+        "rouge2": 36.50954526954539,
+        "rougeL": 51.16982893649566,
+        "unigram_TP": 7012,
+        "unigram_FP": 5903,
+        "unigram_FN": 8081,
+        "n": 4500,
+        "short_src": {
+          "n": 4500,
+          "rouge1": 51.56242362575704,
+          "rouge2": 36.50954526954539,
+          "rougeL": 51.16982893649566
+        },
+        "long_src": {
+          "n": null,
+          "rouge1": null,
+          "rouge2": null,
+          "rougeL": null
+        }
+      }
+    }
+  },
+  "best_k_by_val_rougeL": "k=3"
+}

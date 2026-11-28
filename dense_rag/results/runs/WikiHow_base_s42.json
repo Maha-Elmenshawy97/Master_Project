@@ -1,0 +1,137 @@
+{
+  "config": {
+    "model_name": "Jezia/AraBART-finetuned-wiki-ar",
+    "dataset_name": "/kaggle/input/datasets/fadyelkbeer/arabic-text-summarization-30-000/wikiHow.csv",
+    "text_col": "text",
+    "summary_col": "summary",
+    "encoder_name": "paraphrase-multilingual-MiniLM-L12-v2",
+    "seed": 42,
+    "max_samples": 0,
+    "first_n": 0,
+    "out_dir": "runs/wikihow_base_s42",
+    "train_max_input": 512,
+    "train_max_target": 128,
+    "infer_max_input": 512,
+    "infer_max_gen": 128,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "epochs": 5,
+    "weight_decay": 0.0,
+    "optim": "adafactor",
+    "num_beams": 4,
+    "gen_batch": 16,
+    "ks": [
+      0
+    ],
+    "test_ks": [
+      0
+    ],
+    "augment_mode": "per_part",
+    "src_share": 0.5,
+    "exclude_self": true,
+    "apply_preprocessing": false,
+    "legacy_char_cap": 4000,
+    "retrieve_what": "article",
+    "length_penalty": 1.0,
+    "min_gen": 0,
+    "no_repeat_ngram": 0,
+    "encoder_max_len": 0,
+    "encoder_prefix": "",
+    "retrieval_dropout": 0.0,
+    "snippet_tokens": 48,
+    "sim_threshold": 0.0,
+    "label_smoothing": 0.1,
+    "warmup_ratio": 0.05,
+    "load_best": true,
+    "save_model": true
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "split_sizes": {
+    "train": 20438,
+    "val": 4379,
+    "test": 4381
+  },
+  "length_stats": {
+    "source_tokens": {
+      "mean": 461.5145317545748,
+      "median": 398.0,
+      "p95": 1024.0,
+      "max": 9835
+    },
+    "summary_tokens": {
+      "mean": 44.9320383599178,
+      "median": 39.0,
+      "p95": 97.0,
+      "max": 128
+    },
+    "frac_train_sources_over_budget": 0.3390253449456894,
+    "source_words": {
+      "mean": 345.36344064977004,
+      "median": 300.0,
+      "p95": 766.1499999999978,
+      "max": 2474
+    },
+    "summary_words": {
+      "mean": 29.630345434974068,
+      "median": 26.0,
+      "p95": 63.0,
+      "max": 436
+    }
+  },
+  "encoder_max_seq_length": null,
+  "near_duplicates": {},
+  "n_gpu": 2,
+  "effective_batch": 32,
+  "runs": {
+    "k=0": {
+      "train_minutes": 116.36110535860061,
+      "val": {
+        "rouge1": 22.566659219526194,
+        "rouge2": 8.882999607762867,
+        "rougeL": 19.686352840061634,
+        "unigram_TP": 23011,
+        "unigram_FP": 52779,
+        "unigram_FN": 105202,
+        "n": 4379,
+        "short_src": {
+          "n": 2921,
+          "rouge1": 23.281187264753324,
+          "rouge2": 9.527087703945488,
+          "rougeL": 20.60919707235952
+        },
+        "long_src": {
+          "n": 1458,
+          "rouge1": 21.13515275854638,
+          "rouge2": 7.592614608483462,
+          "rougeL": 17.837499614724038
+        }
+      },
+      "test_augmented": {
+        "rouge1": 23.111304552551786,
+        "rouge2": 9.144688230901513,
+        "rougeL": 20.148655094100985,
+        "unigram_TP": 23728,
+        "unigram_FP": 53438,
+        "unigram_FN": 104874,
+        "n": 4381,
+        "short_src": {
+          "n": 2887,
+          "rouge1": 23.825733813944122,
+          "rouge2": 9.735051858124484,
+          "rougeL": 21.088858660242266
+        },
+        "long_src": {
+          "n": 1494,
+          "rouge1": 21.73074412575155,
+          "rouge2": 8.003871770531582,
+          "rougeL": 18.33180924707978
+        }
+      }
+    }
+  },
+  "best_k_by_val_rougeL": "k=0"
+}

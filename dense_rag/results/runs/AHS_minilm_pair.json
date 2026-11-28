@@ -1,0 +1,162 @@
+{
+  "config": {
+    "model_name": "Jezia/AraBART-finetuned-wiki-ar",
+    "dataset_name": "/kaggle/input/datasets/fadyelkbeer/headlines/summary.csv",
+    "text_col": "text",
+    "summary_col": "summary",
+    "encoder_name": "paraphrase-multilingual-MiniLM-L12-v2",
+    "seed": 42,
+    "max_samples": 0,
+    "first_n": 30000,
+    "out_dir": "runs/AHS_pair",
+    "train_max_input": 512,
+    "train_max_target": 32,
+    "infer_max_input": 512,
+    "infer_max_gen": 32,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "epochs": 5,
+    "weight_decay": 0.0,
+    "optim": "adafactor",
+    "num_beams": 4,
+    "gen_batch": 16,
+    "ks": [
+      3
+    ],
+    "test_ks": [
+      3
+    ],
+    "augment_mode": "per_part",
+    "src_share": 0.5,
+    "exclude_self": true,
+    "apply_preprocessing": false,
+    "legacy_char_cap": 4000,
+    "retrieve_what": "pair",
+    "length_penalty": 1.0,
+    "min_gen": 0,
+    "no_repeat_ngram": 0,
+    "encoder_max_len": 0,
+    "encoder_prefix": "",
+    "retrieval_dropout": 0.0,
+    "snippet_tokens": 48,
+    "sim_threshold": 0.8,
+    "label_smoothing": 0.1,
+    "warmup_ratio": 0.05,
+    "load_best": true,
+    "save_model": true
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "split_sizes": {
+    "train": 21000,
+    "val": 4500,
+    "test": 4500
+  },
+  "length_stats": {
+    "source_tokens": {
+      "mean": 91.74985714285714,
+      "median": 79.0,
+      "p95": 200.0,
+      "max": 542
+    },
+    "summary_tokens": {
+      "mean": 5.824571428571429,
+      "median": 6.0,
+      "p95": 9.0,
+      "max": 19
+    },
+    "frac_train_sources_over_budget": 0.00014285714285714287,
+    "source_words": {
+      "mean": 82.10071428571429,
+      "median": 71.0,
+      "p95": 177.0,
+      "max": 454
+    },
+    "summary_words": {
+      "mean": 3.341809523809524,
+      "median": 3.0,
+      "p95": 6.0,
+      "max": 14
+    }
+  },
+  "encoder_max_seq_length": 128,
+  "near_duplicates": {
+    "test_top1_sim_mean": 0.807909639371766,
+    "test_top1_ge_0.95": 0.09733333333333333,
+    "test_top1_ge_0.99": 0.050222222222222224
+  },
+  "n_gpu": 2,
+  "effective_batch": 32,
+  "runs": {
+    "k=3": {
+      "train_minutes": 71.01302794615428,
+      "val": {
+        "rouge1": 50.88594411035598,
+        "rouge2": 35.93607355607367,
+        "rougeL": 50.508132169210704,
+        "unigram_TP": 6929,
+        "unigram_FP": 5926,
+        "unigram_FN": 8335,
+        "n": 4500,
+        "short_src": {
+          "n": 4498,
+          "rouge1": 50.882632687846886,
+          "rouge2": 35.94093619438229,
+          "rougeL": 50.50465275562062
+        },
+        "long_src": {
+          "n": 2,
+          "rouge1": 58.33333333333333,
+          "rouge2": 25.0,
+          "rougeL": 58.33333333333333
+        }
+      },
+      "test_augmented": {
+        "rouge1": 51.79005229338577,
+        "rouge2": 36.56727137060483,
+        "rougeL": 51.42170372837054,
+        "unigram_TP": 7032,
+        "unigram_FP": 5766,
+        "unigram_FN": 8061,
+        "n": 4500,
+        "short_src": {
+          "n": 4500,
+          "rouge1": 51.79005229338577,
+          "rouge2": 36.56727137060483,
+          "rougeL": 51.42170372837054
+        },
+        "long_src": {
+          "n": null,
+          "rouge1": null,
+          "rouge2": null,
+          "rougeL": null
+        }
+      },
+      "test_raw": {
+        "rouge1": 51.436346246346375,
+        "rouge2": 36.37786941453623,
+        "rougeL": 51.079504322837764,
+        "unigram_TP": 6986,
+        "unigram_FP": 5774,
+        "unigram_FN": 8107,
+        "n": 4500,
+        "short_src": {
+          "n": 4500,
+          "rouge1": 51.436346246346375,
+          "rouge2": 36.37786941453623,
+          "rougeL": 51.079504322837764
+        },
+        "long_src": {
+          "n": null,
+          "rouge1": null,
+          "rouge2": null,
+          "rougeL": null
+        }
+      }
+    }
+  },
+  "best_k_by_val_rougeL": "k=3"
+}

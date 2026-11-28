@@ -1,0 +1,8 @@
+torch
+transformers>=4.40        # results were produced with transformers 5.20.2, torch 2.11
+datasets
+sentence-transformers
+sentencepiece
+accelerate
+numpy
+huggingface_hub            # only for uploading/downloading models

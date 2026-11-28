@@ -1,0 +1,195 @@
+{
+  "config": {
+    "model_name": "Jezia/AraBART-finetuned-wiki-ar",
+    "dataset_name": "Abdelkareem/wikihow-arabic-summarization",
+    "text_col": "text",
+    "summary_col": "summary",
+    "encoder_name": "paraphrase-multilingual-MiniLM-L12-v2",
+    "seed": 42,
+    "max_samples": 0,
+    "out_dir": "runs/wikihow",
+    "train_max_input": 512,
+    "train_max_target": 128,
+    "infer_max_input": 512,
+    "infer_max_gen": 128,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 3e-05,
+    "epochs": 3,
+    "weight_decay": 0.0,
+    "optim": "adafactor",
+    "num_beams": 4,
+    "gen_batch": 16,
+    "ks": [
+      0,
+      3
+    ],
+    "test_ks": [
+      0,
+      3
+    ],
+    "augment_mode": "per_part",
+    "src_share": 0.5,
+    "exclude_self": true,
+    "apply_preprocessing": false,
+    "legacy_char_cap": 4000
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "split_sizes": {
+    "train": 20438,
+    "val": 4379,
+    "test": 4381
+  },
+  "length_stats": {
+    "source_tokens": {
+      "mean": 461.5145317545748,
+      "median": 398.0,
+      "p95": 1024.0,
+      "max": 9835
+    },
+    "summary_tokens": {
+      "mean": 44.9320383599178,
+      "median": 39.0,
+      "p95": 97.0,
+      "max": 128
+    },
+    "frac_train_sources_over_budget": 0.3390253449456894,
+    "source_words": {
+      "mean": 345.36344064977004,
+      "median": 300.0,
+      "p95": 766.1499999999978,
+      "max": 2474
+    },
+    "summary_words": {
+      "mean": 29.630345434974068,
+      "median": 26.0,
+      "p95": 63.0,
+      "max": 436
+    }
+  },
+  "encoder_max_seq_length": 128,
+  "near_duplicates": {
+    "test_top1_sim_mean": 0.7738286177607547,
+    "test_top1_ge_0.95": 0.009358593928326865,
+    "test_top1_ge_0.99": 0.002967359050445104
+  },
+  "n_gpu": 2,
+  "effective_batch": 32,
+  "runs": {
+    "k=0": {
+      "train_minutes": 70.73209242026012,
+      "val": {
+        "rouge1": 23.126315783246636,
+        "rouge2": 9.196085829650187,
+        "rougeL": 20.217617215935146,
+        "unigram_TP": 23608,
+        "unigram_FP": 53045,
+        "unigram_FN": 104605,
+        "n": 4379,
+        "short_src": {
+          "n": 2921,
+          "rouge1": 24.054961563419088,
+          "rouge2": 9.977819790504107,
+          "rougeL": 21.303377974458815
+        },
+        "long_src": {
+          "n": 1458,
+          "rouge1": 21.265839566591122,
+          "rouge2": 7.629937064455238,
+          "rougeL": 18.042372239496512
+        }
+      },
+      "test_augmented": {
+        "rouge1": 23.184418541777237,
+        "rouge2": 9.171760594903873,
+        "rougeL": 20.116094746286954,
+        "unigram_TP": 24054,
+        "unigram_FP": 54403,
+        "unigram_FN": 104548,
+        "n": 4381,
+        "short_src": {
+          "n": 2887,
+          "rouge1": 23.86391321346016,
+          "rouge2": 9.757375695212659,
+          "rougeL": 21.065015378050568
+        },
+        "long_src": {
+          "n": 1494,
+          "rouge1": 21.871365585185053,
+          "rouge2": 8.040120170143858,
+          "rougeL": 18.282404074331577
+        }
+      }
+    },
+    "k=3": {
+      "train_minutes": 71.77453855673473,
+      "val": {
+        "rouge1": 20.538290565858176,
+        "rouge2": 7.902935837663312,
+        "rougeL": 17.890102797548213,
+        "unigram_TP": 19761,
+        "unigram_FP": 45915,
+        "unigram_FN": 108452,
+        "n": 4379,
+        "short_src": {
+          "n": 2921,
+          "rouge1": 22.464145488348652,
+          "rouge2": 9.00600500708799,
+          "rougeL": 19.75742950284943
+        },
+        "long_src": {
+          "n": 1458,
+          "rouge1": 16.679976280128155,
+          "rouge2": 5.693014682732246,
+          "rougeL": 14.14904566024732
+        }
+      },
+      "test_augmented": {
+        "rouge1": 20.52646593604842,
+        "rouge2": 7.790475709194196,
+        "rougeL": 17.806290979644306,
+        "unigram_TP": 20028,
+        "unigram_FP": 47131,
+        "unigram_FN": 108574,
+        "n": 4381,
+        "short_src": {
+          "n": 2887,
+          "rouge1": 22.39931668145945,
+          "rouge2": 8.875993139476277,
+          "rougeL": 19.633980468216638
+        },
+        "long_src": {
+          "n": 1494,
+          "rouge1": 16.90737617567264,
+          "rouge2": 5.692825895791115,
+          "rougeL": 14.274470662704532
+        }
+      },
+      "test_raw": {
+        "rouge1": 21.041984279672672,
+        "rouge2": 8.125703212095642,
+        "rougeL": 18.197796627423184,
+        "unigram_TP": 20862,
+        "unigram_FP": 48652,
+        "unigram_FN": 107740,
+        "n": 4381,
+        "short_src": {
+          "n": 2887,
+          "rouge1": 22.201043597010138,
+          "rouge2": 8.899667197069911,
+          "rougeL": 19.448251541375
+        },
+        "long_src": {
+          "n": 1494,
+          "rouge1": 18.802222399382906,
+          "rouge2": 6.630098108601244,
+          "rougeL": 15.78142223881653
+        }
+      }
+    }
+  },
+  "best_k_by_val_rougeL": "k=0"
+}
