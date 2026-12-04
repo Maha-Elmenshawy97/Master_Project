@@ -15,7 +15,7 @@ Fine-tunes AraBART with and without retrieved training-set summaries/articles ap
 Install: `pip install -r requirements.txt` (results were produced with torch 2.11, transformers 5.20.2, 2 GPUs, effective batch 32).
 
 ## Results in this repository
-`results/runs/*.json` are the `results.json` files of every run reported in the paper, and `results/RESULTS.md` maps each paper table to its run files and lists known gaps (one WikiHow results file was not saved). `results/predictions/AHS_seed42_repeat/` holds the test predictions used for the paired bootstrap, the similarity analysis and Appendix A.
+`results/runs/*.json` are the `results.json` files of every run reported in the paper, and `results/RESULTS.md` maps each paper table to its run files and lists known gaps (one WikiHow results file was not saved). `results/predictions/AHS_seed42_repeat/` holds the test predictions used for the paired bootstrap, the similarity analysis and the AHS examples of Appendix A; `results/predictions/WikiHow768_seed42_repeat/` holds the WikiHow 768-token pair used for Table 9b and the WikiHow examples.
 Model weights (about 1.5 GB each) are not stored here: [AUTHOR TO ADD: Hugging Face Hub or Zenodo link].
 
 ## Data
