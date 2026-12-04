@@ -1,0 +1,9 @@
+runs/
+__pycache__/
+*.pyc
+*.pt
+*.bin
+*.safetensors
+model_k*/
+ckpt_k*/
+.ipynb_checkpoints/
