@@ -38,3 +38,29 @@ ROUGE is the per-example F averaged and scaled to 0-100, on whitespace tokens, n
 * `WikiHow_first_run_s42` used the older recipe (3 epochs, no label smoothing, no warmup) and neighbor articles. Early AHS runs (first recipe) are marked in Table 7 of the paper.
 * Runs on the same seed differ by about 0.1 ROUGE (GPU non-determinism): compare `AHS_e5_s42_first`, `AHS_e5_s42_repeat` and `AHS_e5_t09_rerun`.
 * Table 6 seed 42 uses the first pair (`*_first`). Table 9 and the bootstrap use the repeat pair, whose predictions are in `predictions/AHS_seed42_repeat/`.
+
+## WikiHow 768-token window, seed 42, repeat run
+`runs/WikiHow_base768_s42_repeat.json` and `runs/WikiHow_B_s42_repeat.json` are a second training of the 768-token pair. Test scores moved by at most 0.01 relative to `WikiHow_base768_s42.json` / `WikiHow_B_s42.json`. The paired bootstrap and the similarity breakdown in the paper (Section 4.5, Table 9b) were computed on this repeat: ROUGE-1 +0.14 [-0.09, +0.38], ROUGE-2 +0.38 [+0.18, +0.58], ROUGE-L +0.23 [+0.01, +0.46].
+
+## Commands for the WikiHow 768-token pair (seed 42)
+Both runs set `--train_max_input 768 --infer_max_input 768`. The repeat runs use the same settings with a different `--out`.
+
+```
+# baseline, 768-token window
+python dense_rag.py --ks 0 --seed 42 --label_smoothing 0.1 --warmup_ratio 0.05 --load_best --epochs 5 \
+  --train_max_input 768 --infer_max_input 768 --out runs/wikihow_base768_s42
+
+# Dense-RAG (B): neighbor summaries, threshold 0.94, E5 with 512-token encoder input
+python dense_rag.py --ks 3 --seed 42 --retrieve_what summary --sim_threshold 0.94 \
+  --encoder_name intfloat/multilingual-e5-base --encoder_prefix "query: " --encoder_max_len 512 \
+  --label_smoothing 0.1 --warmup_ratio 0.05 --load_best --epochs 5 \
+  --train_max_input 768 --infer_max_input 768 --out runs/wikihow_B_s42
+```
+Running inference on the saved model with a different `--infer_max_input` (for example the 512 default) changes the generated summaries and lowers ROUGE.
+
+## WikiHow 768-token window, seed 1
+`runs/WikiHow_base768_s1.json` (baseline). Its `config.out_dir` field says `runs/wikihow_base768_s42` because the script's default was not overwritten in the saved config; the run itself used `--seed 1 --out runs/wikihow_base768_s1` (see the `seed` field and the split-dependent length statistics).
+
+## WikiHow 768-token pair on all three seeds
+Files: `runs/WikiHow_base768_s{42,1,2}.json`, `runs/WikiHow_B_s{42,1,2}.json` (plus `*_repeat` for seed 42); test predictions in `predictions/WikiHow768_seed{1,2}/` and `WikiHow768_seed42_repeat/`.
+Test ROUGE-1/2/L, baseline -> Dense-RAG: seed 42 23.49/9.19/20.41 -> 23.63/9.57/20.64; seed 1 23.73/9.39/20.59 -> 23.91/9.73/20.83; seed 2 23.70/9.43/20.64 -> 23.90/9.63/20.82.
